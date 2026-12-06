@@ -2,6 +2,10 @@
 
 Routines are the brain's optional scheduled actions: Claude Code scheduled tasks that run unattended (for example the weekly `/review`). This folder lists them and logs their runs. You can start with no routines at all.
 
+## `candidates.md` - what could run
+
+The PM's recurring tasks that Orb could take over or prepare, with an automation idea each. `/onboarding` creates the file from the PM's answers; `/review` checks it. A candidate that becomes a scheduled task moves to `registry.json`.
+
 ## `registry.json` - what runs
 
 A JSON array, one object per routine. It starts empty (`[]`). Example entry:

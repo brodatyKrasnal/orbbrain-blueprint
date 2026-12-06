@@ -15,6 +15,7 @@ Operations:
 
 | Operation | Written by |
 | --- | --- |
+| `onboarding` | `/onboarding` (first setup) |
 | `ingest` | `/ingest` |
 | `inbox` | `/inbox` |
 | `query` | a saved Type B analysis (`knowledge/analyses/`) |

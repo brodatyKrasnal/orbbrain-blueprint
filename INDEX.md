@@ -49,6 +49,7 @@ See [docs/commands.md](./docs/commands.md) for the slash command list and [docs/
 
 ## Quick triggers
 
+- `/onboarding` (or "Orb, onboarding") — first setup: 20 questions, then a proposed first version of the brain
 - `/ingest interview <file>` — process a customer interview transcript
 - `/ingest meeting <file>` — process meeting / 1:1 notes
 - `/ingest market <url-or-file>` — process competitor / market intel

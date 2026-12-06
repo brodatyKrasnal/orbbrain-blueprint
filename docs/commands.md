@@ -4,6 +4,7 @@ Operator-facing verbs. The command files live in `.claude/commands/`; this index
 
 | Verb | When to run it |
 | --- | --- |
+| [`/onboarding`](../.claude/commands/onboarding.md) | First conversation: 20 questions about the PM's role, recurring tasks and people, then a proposed first version of the brain |
 | [`/ingest`](../.claude/commands/ingest.md) | Any new artifact lands — interview, meeting notes, market signal, ad-hoc note |
 | [`/inbox`](../.claude/commands/inbox.md) | Documents wait in `inbox/`; process them all through the `/ingest` flow |
 | [`/project`](../.claude/commands/project.md) | Before any work on one project: load its full context (feature, hypotheses, decisions, recent meetings, people) and get a short brief |

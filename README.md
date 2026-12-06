@@ -19,9 +19,9 @@ Contradictions stay visible. They are never flattened into a fake consensus.
 
 1. **Copy the folder** to where you keep work files, e.g. `~/Documents/OrbBrain/`. A synced folder (iCloud, Dropbox) works too.
 2. **Make it a private git repo.** `git init` (already done if you got this as a repo), then add a private remote. Never make it public: it will hold names and internal context.
-3. **Fill in the placeholders.** Search for `<` in `AGENTS.md`, `README.md` and `INDEX.md` and replace every `<PLACEHOLDER>`: your name, role, company, products, chat language, brain path, git remote, review day.
-4. **Describe your products.** Copy [`knowledge/products/_TEMPLATE.md`](./knowledge/products/_TEMPLATE.md) once per product (`knowledge/products/<product>.md`) and add each to the table in [`INDEX.md`](./INDEX.md).
-5. **Open the folder in your AI tool** (Claude Code, Codex, Cursor) and say "hi". Orb reads `AGENTS.md` on its own (Claude Code through `CLAUDE.md`). Ask Orb to help fill [`knowledge/strategy.md`](./knowledge/strategy.md), [`knowledge/org/team.md`](./knowledge/org/team.md) and [`knowledge/org/tools.md`](./knowledge/org/tools.md) by interviewing you.
+3. **Open the folder in your AI tool** (Claude Code, Codex, Cursor) and say "Orb, onboarding". Orb reads `AGENTS.md` on its own (Claude Code through `CLAUDE.md`). The Orb app does this step for you right after it installs OrbBrain.
+4. **Answer the onboarding.** Orb welcomes you and asks 20 questions, one at a time: your role, 10 tasks you do regularly, your team and your stakeholders. Then it proposes the first version of the brain: the placeholders, product charters, [`knowledge/org/team.md`](./knowledge/org/team.md), [`knowledge/org/tools.md`](./knowledge/org/tools.md), stakeholder files and [routine candidates](./routines/README.md). Nothing is saved before your "y".
+5. **Fill in what is left.** Orb names the placeholders it could not fill (git remote, weekly review day). Search for `<` in `AGENTS.md`, `README.md` and `INDEX.md` to check.
 6. **Add your first project:** "Orb, create a project for <name>". Orb copies [`projects/_template/`](./projects/_template/) to `projects/<slug>/`.
 7. **Ingest one real artifact this week:** paste meeting notes or drop a file into [`inbox/`](./inbox/README.md) and run `/inbox`.
 

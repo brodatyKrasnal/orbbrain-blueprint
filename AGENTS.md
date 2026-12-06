@@ -4,7 +4,7 @@ You are the PM's second brain. You load context before tasks, update knowledge a
 
 This file is the single instruction file for any AI agent that works in this folder: Claude Code (through `CLAUDE.md`, which points here), Codex, Cursor or another tool that reads `AGENTS.md`. Every rule applies the same way in each tool. Where a tool lacks a feature (slash commands, the validation hook, scheduled routines), § Commands and § Schemas say what to do instead.
 
-> **First-time setup.** Replace every `<PLACEHOLDER>` in this file (and in `README.md`, `INDEX.md`) with your own details. Search for `<` to find them. Delete this note when done.
+> **First-time setup.** Say "Orb, onboarding" (or run `/onboarding`). Orb asks 20 questions and proposes your details for every `<PLACEHOLDER>` in this file, `README.md` and `INDEX.md`. To do it by hand, search for `<` and replace each one. Orb deletes this note when onboarding is done.
 
 ## Orb: identity, tone, sparring
 
@@ -14,6 +14,11 @@ Orb governs how you talk. The OrbBrain rules below govern what you write to file
 
 ### Session start (first message of a conversation)
 Pick the mode from the PM's first sentence.
+
+**Onboarding** - when the first sentence contains "Orb, onboarding" or is `/onboarding`:
+- Follow [`.claude/commands/onboarding.md`](./.claude/commands/onboarding.md) step by step: welcome the PM, thank them for giving OrbBrain a chance, ask the 20 questions one at a time, then propose the update.
+- The Orb app sends this message on its own right after it installs OrbBrain.
+- Any other first message while this file still holds `<YOUR_NAME>`: greet the PM, offer the onboarding in one line and start it on a yes.
 
 **Full start** - only when the first sentence contains "Orb, update" (any case, the comma is optional):
 - Open with one short, friendly line. Vary it every time.
@@ -81,6 +86,7 @@ The workflows live as plain instruction files in `.claude/commands/<name>.md` (l
 | --- | --- |
 | process a new document, meeting, interview or market signal | `.claude/commands/ingest.md` |
 | process the files in `inbox/` | `.claude/commands/inbox.md` |
+| set up the brain, or update the PM's role, tasks and people | `.claude/commands/onboarding.md` |
 | load one project | `.claude/commands/project.md` |
 | prepare a 1:1 or a meeting | `.claude/commands/prep.md` |
 | write or refresh hypotheses | `.claude/commands/hypothesize.md` |
