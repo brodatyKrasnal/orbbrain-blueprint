@@ -1,0 +1,9 @@
+Temp/
+.env
+.env.*
+*.log
+.DS_Store
+__pycache__/
+Thumbs.db
+.claude/worktrees/
+.claude/settings.local.json
