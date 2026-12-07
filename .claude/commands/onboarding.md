@@ -19,19 +19,38 @@ None. Text after the command is treated as the answer to question 1.
 - `stakeholders/_SCHEMA.md`, `stakeholders/INDEX.md`
 - `routines/README.md`
 
+## Step 0 - gather what is already known (before the welcome)
+
+Look quietly for what you already know about the PM, so most answers become a click. Read only; save nothing.
+
+- Your own memory and instructions about the PM: `~/.claude/CLAUDE.md`, your saved memories, and anything the PM told you earlier.
+- Orb's tools, when they are connected: people, projects, and the calendar's recurring meetings.
+- The git user name (`git config user.name`).
+
+Use what you find only as suggested answers. Never present a guess as a fact, and never copy PII or sensitive HR matters (§ Off-limits).
+
 ## Step 1 - welcome
 
 Open with a short welcome in English, then follow the PM's language from their first answer.
 
 - Greet the PM warmly.
 - Thank them for giving OrbBrain a chance.
-- Say in two sentences what happens: 20 short questions, one at a time, about their role, their recurring work and the people around them. At the end Orb proposes the first version of the brain, and nothing is saved before their "y".
+- Say that you will ask 20 questions to set up the new OrbBrain with basic context. They are simple questions, and the whole thing takes only a few minutes.
+- Say that you will suggest answers from what you already know about them, so often one click is enough. They can always type their own answer.
+- Say that at the end Orb proposes the first version of the brain, and nothing is saved before their "y".
 - Say they can answer "skip" to any question, or "stop" to end and save what is known so far.
 - Ask question 1 in the same message.
 
 ## Step 2 - the 20 questions
 
 Ask exactly one question per message. Start each with its number: "Question 4 of 20: ...". Keep each question to one or two sentences.
+
+**Every question comes with clickable suggestions.** In Claude Code, ask it with the `AskUserQuestion` tool; the Orb app shows it as buttons:
+- 2-4 options. The option you inferred from Step 0 comes first, with "(suggested)" at the end of its label; the option's description says where it came from ("from your calendar", "from Orb's people list").
+- With nothing to infer, offer the most common answers for a PM as options.
+- The tool always adds "Other", where the PM types a free answer. Never add an "Other" option yourself.
+- List questions (the 10 tasks, the team, the stakeholders, the meetings) use `multiSelect: true` with the likely items as options; the PM ticks them and adds the rest under "Other".
+- Tools without `AskUserQuestion`: write the options as a numbered list under the question, the suggested one first, and say "Reply with a number or your own words."
 
 Rules for the answers:
 - Acknowledge the answer in one short line, then ask the next question. No summaries in between.
