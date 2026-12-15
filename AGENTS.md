@@ -194,6 +194,24 @@ The brain can cover several products in one repo. Products and their codes: <PRO
 - Stakeholders, org, rules and sources are shared. Never copy them per product.
 - Cross-product conflicts (people, capacity, priorities) go to `knowledge/strategy.md § Tensions`.
 
+## Timeline artifacts
+
+- Every entry in `projects/<slug>/timeline.md` that has an artifact links to it. Artifacts are meeting summaries, PDFs, tickets, online documents and other files.
+- Write the link at the end of the entry as `[label|address]`. The label is the artifact's real title or ticket key.
+- The artifact has a web address (online document, ticket, recording): link that address.
+- The artifact has no web address (for example a PDF from email): link the stored file by its path from the OrbBrain root. A document about exactly one project is stored in `projects/<slug>/artifacts/`. A shared document stays in `source/<kind>/`.
+- A meeting entry links to its record in `ingestion/meetings/`.
+- An entry with several artifacts gets one link per artifact.
+- The markdown holds the links first. When the Orb app mirrors the entry, the main source (meeting record or document) goes in the entry's link field. Other links stay in the text.
+- Never invent or guess a link. If the link is missing, ask the PM for it before writing the entry. A scheduled routine cannot ask: it skips the entry and reports the missing link.
+
+Example block:
+
+```
+### 2026-01-15 - Sprint review
+- The team showed the new sign-up flow - [Sprint review|ingestion/meetings/2026-01-15-sprint-review.md] [APP-123|https://tickets.example.com/APP-123]
+```
+
 ## Canonical ownership
 
 Every important concept has exactly one canonical home. Other files reference but do not silently fork canonical state.
@@ -256,7 +274,7 @@ The system enforces the **vocabulary**, not the workflow. Claims that didn't go 
 - `<kind>` matches the ingestion kind: `interviews`, `meetings`, `market`, `adhoc`.
 - The `source/` file is the **audit anchor**. It is never edited after creation. The matching `ingestion/<kind>/<same-name>.md` is where synthesis lives and gets revised.
 - Every synthesized observation, claim, or hypothesis-evidence entry that traces back to that artifact must link to its `source/` file (relative path). Without that link, the claim has no provenance and will fail review.
-- **Inbox:** files dropped in `inbox/` are moved (not copied) to `source/<kind>/` when processed by `/inbox`; the move is the verbatim copy.
+- **Inbox:** files dropped in `inbox/` are moved (not copied) to `source/<kind>/` when processed by `/inbox`; the move is the verbatim copy. A document about exactly one project goes to `projects/<slug>/artifacts/` instead, and that file is its audit anchor.
 - If you cannot preserve the source (e.g., it's a live URL with no offline copy), record the URL + retrieved-at timestamp + a copy of what you saw at the top of the `source/` file. Never substitute "trust me, this came from somewhere" for a real artifact.
 
 Skipping `source/` to "save a step" is the single fastest way to make the brain epistemically unfalsifiable. Don't.
@@ -344,7 +362,7 @@ The same applies when status changes (a hypothesis promotes, a decision lands, a
 
 ## Linking rules
 
-Cross-linking is how this system stays a brain instead of a pile. Every project README should link to its hypotheses, decisions, relevant metrics, relevant ingestion artifacts, and affected stakeholders. Use relative markdown links everywhere.
+Cross-linking is how this system stays a brain instead of a pile. Every project README should link to its hypotheses, decisions, relevant metrics, relevant ingestion artifacts, and affected stakeholders. Use relative markdown links everywhere, except in timeline entries (§ Timeline artifacts).
 
 **Relative paths — compute carefully.** Links are relative to the file containing them. The number of `..`'s depends on how deep that file lives:
 

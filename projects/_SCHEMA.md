@@ -1,6 +1,6 @@
 # Project README Schema
 
-File: `projects/<slug>/README.md`. One folder per project (template: [`_template/`](./_template/)). The README is the project wiki and the hub linking hypotheses, decisions, metrics, stakeholders and ingestion. Next to it: `timeline.md` (append-only history), `hypotheses.md`, `decisions/`, `artifacts/` (verbatim documents), `notes/` (ingestion records and session notes about this project only). A file goes into the folder only if it belongs to exactly one project.
+File: `projects/<slug>/README.md`. One folder per project (template: [`_template/`](./_template/)). The README is the project wiki and the hub linking hypotheses, decisions, metrics, stakeholders and ingestion. Next to it: `timeline.md` (append-only history; links per `AGENTS.md § Timeline artifacts`), `hypotheses.md`, `decisions/`, `artifacts/` (verbatim documents), `notes/` (ingestion records and session notes about this project only). A file goes into the folder only if it belongs to exactly one project.
 
 ## Meta
 - Owner: <PM name>
