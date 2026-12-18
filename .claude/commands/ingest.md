@@ -26,6 +26,7 @@ If shape is ambiguous, ask one question. Don't guess.
 - `ingestion/<shape>/<date>-<slug>.md` — observations tagged (observation / interpretation / hypothesis / assumption / decision). Near the top, a `- Projects: <feature-slug>, ...` line names every project the record touches (slugs from `projects/`); the `/project` command finds records by it
 - One or more durable destinations per the cognition pipeline: `knowledge/`, `hypotheses/`, `decisions/`, `stakeholders/`
 - `projects/<slug>/timeline.md` - one entry per project fact, with links per `AGENTS.md § Timeline artifacts`
+- `projects/<slug>/README.md § Decisions` - one row per project decision the artifact holds (date, decision, why, source), per `projects/_SCHEMA.md`. A decision is never a timeline entry
 - Maintenance log if structural (a new persona, a new competitor, a new stakeholder)
 - [`log.md`](../../log.md) — one `ingest` entry with links to the source, the ingestion record and the durable files changed
 

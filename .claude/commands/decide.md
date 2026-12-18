@@ -19,6 +19,7 @@ A decision slug (`/decide ship-weekly-digest`) or a one-line decision framing (`
 
 - `decisions/YYYY-MM-DD-<slug>.md` — created with the full schema: status (`pending` or `decided`), context, decision, evidence rows (each tagged), explicitly NOT doing, stakeholders signed off, reversal condition (observable + specific), remaining ambiguities. Drafted, not committed.
 - `decisions/INDEX.md` — add under `## Pending` if `status: pending`, otherwise under `## Recently decided`
+- `projects/<slug>/README.md § Decisions` — for a `decided` decision about a project, one row: the Summary and the Why of the file, with the Source link to the file (`projects/_SCHEMA.md`)
 - `projects/<slug>/hypotheses.md` — if the decision resolves a hypothesis, mark that hypothesis `promoted` (if decision validates it) or `demoted` (if decision goes the other way), with a Resolution row linking to the new decision file
 - `hypotheses/INDEX.md` — reflect the hypothesis status change
 - [`log.md`](../../log.md) — one `decide` entry with a link to the decision file

@@ -202,6 +202,7 @@ The brain can cover several products in one repo. Products and their codes: <PRO
 - The artifact has no web address (for example a PDF from email): link the stored file by its path from the OrbBrain root. A document about exactly one project is stored in `projects/<slug>/artifacts/`. A shared document stays in `source/<kind>/`.
 - A meeting entry links to its record in `ingestion/meetings/`.
 - An entry with several artifacts gets one link per artifact.
+- Decisions are not timeline entries. A decision goes into the `## Decisions` table of the project README (`projects/_SCHEMA.md`). The timeline keeps one line that the meeting took decisions, with the link to its record.
 - The markdown holds the links first. When the Orb app mirrors the entry, the main source (meeting record or document) goes in the entry's link field. Other links stay in the text.
 - Never invent or guess a link. If the link is missing, ask the PM for it before writing the entry. A scheduled routine cannot ask: it skips the entry and reports the missing link.
 
@@ -228,7 +229,8 @@ Every important concept has exactly one canonical home. Other files reference bu
 | Project-only decisions and documents | `projects/<slug>/decisions/`, `projects/<slug>/artifacts/` |
 | Stakeholder concerns / asks | `stakeholders/<slug>.md` |
 | Strategic tensions | `knowledge/strategy.md § Tensions` |
-| Decisions | `projects/<slug>/decisions/YYYY-MM-DD-<slug>.md` (one project) or `decisions/YYYY-MM-DD-<slug>.md` (shared) |
+| List of a project's decisions (date, decision, why, source) | `## Decisions` table in `projects/<slug>/README.md`. Not the timeline. |
+| Full decision records | `projects/<slug>/decisions/YYYY-MM-DD-<slug>.md` (one project) or `decisions/YYYY-MM-DD-<slug>.md` (shared) |
 | Saved analyses (filed-back Type B answers) | `knowledge/analyses/YYYY-MM-DD-<slug>.md` |
 | Chronological history of brain operations | `log.md` (append-only) |
 
