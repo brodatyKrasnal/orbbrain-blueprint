@@ -43,6 +43,7 @@ The `other` bucket exists because real risks don't always fit the canonical four
 - **Open questions / caveats:** <!-- Meta-commentary about the evidence: gaps, inferences, things we don't yet know. Goes HERE, not under Evidence for/against. Rows in this section do NOT need provenance tags — they are by construction "things we haven't established yet." -->
   - <what we don't know that would change confidence>
 - **Test:** <experiment, interview, analysis>
+- **Measured by:** <IDs from ../README.md § Success metrics, e.g. SM1, SM3; no criterion yet: `none yet`>
 - **Decision trigger:** <what result would promote? what would demote?>
 - **Status:** active | promoted | demoted | killed
 - **Resolution:** <if resolved, what happened — links to decision>

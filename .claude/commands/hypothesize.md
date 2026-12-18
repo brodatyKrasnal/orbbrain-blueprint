@@ -20,7 +20,7 @@ If the feature has no existing file yet, the command creates one. If it does, th
 
 ## Updates
 
-- `projects/<slug>/hypotheses.md` — created (new feature) or appended (refresh mode). Each new hypothesis carries: belief, origin (proactive | data-derived from `<source>`), confidence (always start at `low` for new hypotheses), evidence-for / evidence-against (tagged), open questions, test plan, decision trigger, status (`active`).
+- `projects/<slug>/hypotheses.md` — created (new feature) or appended (refresh mode). Each new hypothesis carries: belief, origin (proactive | data-derived from `<source>`), confidence (always start at `low` for new hypotheses), evidence-for / evidence-against (tagged), open questions, test plan, measured by (SM IDs from the README § Success metrics, or `none yet`), decision trigger, status (`active`).
 - `hypotheses/INDEX.md` — add the file under the appropriate status section if newly created; update status if a hypothesis flipped state.
 - Maintenance log entry — one-line note that hypotheses were generated/refreshed for `<feature>` with a count of new and modified.
 

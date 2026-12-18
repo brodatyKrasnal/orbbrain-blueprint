@@ -37,7 +37,7 @@ Table cells: write `|` as `\|` and a line break as `<br>`.
 <!-- (Orb) Personas / segments — links to knowledge/users/ -->
 
 ## Success metrics
-<!-- (Orb) Which AARRR / north-star metrics this is expected (or now known) to move. Specific values where known. One row per criterion. -->
+<!-- (Orb) Which AARRR / north-star metrics this is expected (or now known) to move. Specific values where known. One row per criterion. Each criterion starts with a fixed ID: `SM<n> - <criterion>`, for example `SM1 - Beta: 50% of all accounts…`. The ID never changes and is never reused. A new row takes the next free number. A row that Orb adds without an ID gets one at the next edit of the README. A hypothesis names its criteria in its `Measured by:` field. -->
 | Criterion | Metric | Result |
 |---|---|---|
 
