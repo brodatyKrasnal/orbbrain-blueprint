@@ -10,7 +10,7 @@ A project slug, the folder name in `projects/`: `/project weekly-digest`. A proj
 
 Load in this order. Stop adding files once the context budget in `AGENTS.md § Context budget` is reached; drop the last group first.
 
-1. **Core (always).** `projects/<slug>/README.md`, the last 5 blocks of `timeline.md`, `hypotheses.md`, and the file list of `decisions/`, `artifacts/` and `notes/` (open a file only when the task needs it), plus the product charter named in its `Product:` field (`knowledge/products/<product>.md`), section on this project only.
+1. **Core (always).** `projects/<slug>/README.md`, `MEMORY.md` if it exists (follow its chat rules), the last 5 blocks of `timeline.md`, `hypotheses.md`, and the file list of `decisions/`, `artifacts/` and `notes/` (open a file only when the task needs it), plus the product charter named in its `Product:` field (`knowledge/products/<product>.md`), section on this project only.
 2. **Decisions.** Files in `projects/<slug>/decisions/`, plus shared decisions in `decisions/` that the README links to. Read `decisions/INDEX.md` first; open only the matching files.
 3. **Recent evidence.** Ingestion records that mention the project, newest first, at most 5:
    - records with the slug in their `- Projects:` line (`grep -l "^- Projects:.*<slug>" ingestion/*/*.md`);

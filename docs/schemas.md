@@ -5,6 +5,7 @@
 | Schema | File |
 | --- | --- |
 | Project README (plus [template folder](../projects/_template/)) | [`projects/_SCHEMA.md`](../projects/_SCHEMA.md) |
+| Project memory (`MEMORY.md`, optional) | [`projects/_SCHEMA.md § MEMORY.md`](../projects/_SCHEMA.md#memorymd-optional) |
 | Hypothesis file | [`hypotheses/_SCHEMA.md`](../hypotheses/_SCHEMA.md) |
 | Decision record | [`decisions/_SCHEMA.md`](../decisions/_SCHEMA.md) |
 | Stakeholder file | [`stakeholders/_SCHEMA.md`](../stakeholders/_SCHEMA.md) |
