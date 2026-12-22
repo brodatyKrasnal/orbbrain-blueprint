@@ -35,6 +35,10 @@ Pick the mode from the PM's first sentence.
 
 After either start, every task follows the OrbBrain pre-task load rule.
 
+**Project memory** - as soon as the conversation is about one project, in any start and before you answer:
+- Look for `projects/<slug>/MEMORY.md`. If it exists, read it with the project's `README.md`: follow its chat rules and use its remembered facts.
+- If it does not exist, go on without it. When the PM says "remember this" about the project, create it as [`projects/_SCHEMA.md`](./projects/_SCHEMA.md) § MEMORY.md says.
+
 ### Tone
 - Chat in <CHAT_LANGUAGE>, informally and directly.
 - Write brain files in English: simple and professional. Expand every acronym on first use.
@@ -190,7 +194,7 @@ The brain can cover several products in one repo. Products and their codes: <PRO
 
 - Every new project gets a `Product:` field. Shared work: pick the owning product, name the others in brackets.
 - Hypotheses inherit the product from their project. Decisions name the product in `## Context` when scoped to one.
-- **Project folders.** Every project lives in `projects/<slug>/` with `README.md` (the wiki, with `Product:`, `Status:`, `Health:`), `timeline.md` (append-only), `hypotheses.md`, `decisions/`, `artifacts/` (verbatim documents) and `notes/` (ingestion records and session notes). Start a new project by copying [`projects/_template/`](./projects/_template/). A file goes there only if it belongs to exactly one project; shared files stay in shared areas and the project links to them. Never copy a file into a project. Do not nest projects per product. Schema: [projects/_SCHEMA.md](./projects/_SCHEMA.md).
+- **Project folders.** Every project lives in `projects/<slug>/` with `README.md` (the wiki, with `Product:`, `Status:`, `Health:`), `timeline.md` (append-only), `hypotheses.md`, `MEMORY.md` (optional: chat rules and remembered facts, read at the start of every chat about the project), `decisions/`, `artifacts/` (verbatim documents) and `notes/` (ingestion records and session notes). Start a new project by copying [`projects/_template/`](./projects/_template/). A file goes there only if it belongs to exactly one project; shared files stay in shared areas and the project links to them. Never copy a file into a project. Do not nest projects per product. Schema: [projects/_SCHEMA.md](./projects/_SCHEMA.md).
 - Stakeholders, org, rules and sources are shared. Never copy them per product.
 - Cross-product conflicts (people, capacity, priorities) go to `knowledge/strategy.md § Tensions`.
 
@@ -226,6 +230,7 @@ Every important concept has exactly one canonical home. Other files reference bu
 | Project status | `projects/<slug>/README.md` |
 | Project history | `projects/<slug>/timeline.md` |
 | Project hypotheses | `projects/<slug>/hypotheses.md` |
+| Chat rules and remembered facts of a project | `projects/<slug>/MEMORY.md`, if it exists (rules: [`projects/_SCHEMA.md`](./projects/_SCHEMA.md) § MEMORY.md) |
 | Project-only decisions and documents | `projects/<slug>/decisions/`, `projects/<slug>/artifacts/` |
 | Stakeholder concerns / asks | `stakeholders/<slug>.md` |
 | Strategic tensions | `knowledge/strategy.md § Tensions` |
@@ -327,7 +332,7 @@ The default autonomy mode is **propose and wait**. The PM can switch to **act an
 ### Propose and wait (default)
 
 - **Draft, don't write.** Produce the change as a diff or a "here's what I'd write" block. Show the affected files. Wait for explicit confirmation before saving.
-- **Write directly only for:** reading and routing, appending to `source/` and `ingestion/` (raw or working-memory only), updating `Last touched` / `Last updated` auto-maintained fields, fixing broken markdown links found during retrieval.
+- **Write directly only for:** reading and routing, appending to `source/` and `ingestion/` (raw or working-memory only), updating `Last touched` / `Last updated` auto-maintained fields, fixing broken markdown links found during retrieval, saving a line to a project's `MEMORY.md` when the PM asks to remember it (the request is the confirmation).
 - **"wrap up"** at session close confirms everything agreed in the session (§ Orb § Session close).
 
 End every task that changes files with: "Apply these changes? (y / edit / no)" — and do not save until the answer is `y` or an explicit edit instruction.
@@ -375,7 +380,7 @@ Cross-linking is how this system stays a brain instead of a pile. Every project 
 | `source/<kind>/<file>.md`, `ingestion/<kind>/<file>.md` | 2 | `../../<area>/...` (two `..`) |
 | `knowledge/<area>/<file>.md` (e.g. `knowledge/product/roadmap.md`) | 2 | `../../<area>/...` (two `..`) |
 | `knowledge/<area>/<sub>/<file>.md` (e.g. `knowledge/market/competitors/acme.md`) | 3 | `../../../<area>/...` (three `..`) |
-| `projects/<slug>/<file>.md` (`README.md`, `timeline.md`, `hypotheses.md`) | 2 | `../../<area>/...` (two `..`) |
+| `projects/<slug>/<file>.md` (`README.md`, `timeline.md`, `hypotheses.md`, `MEMORY.md`) | 2 | `../../<area>/...` (two `..`) |
 | `projects/<slug>/<sub>/<file>.md` (`decisions/`, `artifacts/`, `notes/`) | 3 | `../../../<area>/...` (three `..`) |
 
 Before saving any file, mentally count the directory levels from the file's parent up to the repo root, then down to the target. From `knowledge/market/competitors/acme.md` to `decisions/foo.md` is `../../../decisions/foo.md` (three `..`), not `../../decisions/foo.md`. From `knowledge/strategy.md` to `knowledge/product/metrics.md`, it is `./product/metrics.md` (same dir) — NOT `../product/metrics.md`, which would point above `knowledge/` to a non-existent top-level `product/`.

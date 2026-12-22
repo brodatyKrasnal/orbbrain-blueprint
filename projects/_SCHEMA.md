@@ -1,6 +1,6 @@
 # Project README Schema
 
-File: `projects/<slug>/README.md`. One folder per project (template: [`_template/`](./_template/)). The README is the project wiki and the hub linking hypotheses, decisions, metrics, stakeholders and ingestion. Next to it: `timeline.md` (append-only history; links per `AGENTS.md § Timeline artifacts`), `hypotheses.md`, `decisions/`, `artifacts/` (verbatim documents), `notes/` (ingestion records and session notes about this project only). A file goes into the folder only if it belongs to exactly one project.
+File: `projects/<slug>/README.md`. One folder per project (template: [`_template/`](./_template/)). The README is the project wiki and the hub linking hypotheses, decisions, metrics, stakeholders and ingestion. Next to it: `timeline.md` (append-only history; links per `AGENTS.md § Timeline artifacts`), `hypotheses.md`, `MEMORY.md` (optional; chat rules and remembered facts, see [§ MEMORY.md](#memorymd-optional)), `decisions/`, `artifacts/` (verbatim documents), `notes/` (ingestion records and session notes about this project only). A file goes into the folder only if it belongs to exactly one project.
 
 Schema version 0.5 (file `brain-version` in the root). The Orb app reads and writes the Meta lines and the sections marked `(Orb)` below. The Orb app only reads the other sections. A part the Orb app can't parse shows there as raw text, read only, and the Orb app never overwrites it. The `(Orb)` marks belong to this schema file only, not to project READMEs.
 
@@ -78,3 +78,29 @@ Rules:
 - A decision with a full record in ./decisions/ also gets a row: the Summary and the Why of the file, and the Source links to the file. The file stays the full version. -->
 | Date | Decision | Why | Source |
 |---|---|---|---|
+
+---
+
+# MEMORY.md (optional)
+
+File: `projects/<slug>/MEMORY.md`. Every chat about the project reads it together with the README. A project without this file is complete: create the file only when the PM gives the first chat rule or asks to remember the first fact. It is not in the template, and an older brain needs no migration for it.
+
+```markdown
+# Memory - <project name>
+
+## Chat rules
+- <how the agent works in chats about this project>
+
+## Remembered
+- YYYY-MM-DD · <one fact, one sentence>
+```
+
+Rules:
+
+- **Write only on request.** The PM's "remember this" is the approval: save it at once and say what you saved. Without that request, propose the line and wait.
+- **Chats only.** Only a chat with the PM writes this file. A scheduled routine never does.
+- **One home per fact.** A decision goes to the README's `## Decisions`, an event to `timeline.md`, a belief to test to `hypotheses.md`, and a brief field to its README section. `MEMORY.md` takes only what has no other home, for example a constraint, a pitfall or a term.
+- **Correct, don't repeat.** A new fact replaces the line it contradicts. Never keep two lines that contradict each other.
+- **Forget on request.** "Forget this" removes the line.
+- **Keep it short.** Aim for at most 50 lines, because every chat loads the whole file. When it grows past that, propose a shorter version.
+- **Never save** personal data, sensitive HR matters, passwords or keys.

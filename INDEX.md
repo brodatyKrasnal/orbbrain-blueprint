@@ -20,7 +20,7 @@ Shared across products: stakeholders, org, rules, sources, and portfolio strateg
 | --- | --- | --- |
 | Strategy | [knowledge/strategy.md](./knowledge/strategy.md) | Planning, prioritization, drift checks (portfolio level) |
 | Products | [knowledge/products/](./knowledge/products/) | Anything scoped to one product: priorities, non-goals, project list |
-| Projects | [projects/](./projects/) | Everything owned by one project: wiki (`README.md`), `timeline.md`, hypotheses, decisions, artifacts, notes. Schema: [projects/_SCHEMA.md](./projects/_SCHEMA.md). Template: [projects/_template/](./projects/_template/) |
+| Projects | [projects/](./projects/) | Everything owned by one project: wiki (`README.md`), project memory (`MEMORY.md`, if it exists: read it first, with the README), `timeline.md`, hypotheses, decisions, artifacts, notes. Schema: [projects/_SCHEMA.md](./projects/_SCHEMA.md). Template: [projects/_template/](./projects/_template/) |
 | PM | [pm/](./pm/README.md) | The PM's own craft and development (frameworks, learning, career goals) |
 | Product | [knowledge/product/](./knowledge/product/) | Metrics review, roadmap |
 | Analyses | [knowledge/analyses/](./knowledge/analyses/INDEX.md) | Earlier saved answers to synthesis questions; check before re-deriving a case |
